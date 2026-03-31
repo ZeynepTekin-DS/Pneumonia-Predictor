@@ -1,0 +1,25 @@
+🫁 Pneumonia-Detection-AI: Röntgen Görüntülerinden Zatürre Teşhisi
+
+UYGULAMA LİNKİ (Hugging Face):https://huggingface.co/spaces/zeynepptkn/Pneumonia-Predictor
+
+PROJE ÖZETİ: Bu çalışma, göğüs röntgeni (Chest X-Ray) görüntülerini analiz ederek zatürre teşhisini otomatize etmek amacıyla geliştirilmiştir. 5.216 görüntüden oluşan veri seti üzerinde; görüntü işleme, boyut indirgeme ve sınıf dengesizliği sorunları çözülerek yüksek performanslı bir tıbbi teşhis altyapısı kurulmuştur.
+
+TEKNİK YAKLAŞIM VE MODELLEME:
+
+    Benchmarking (Model Yarıştırma): Proje kapsamında 8 farklı makine öğrenmesi algoritması kıyaslanmıştır. GradientBoostingClassifier, %96.26 doğruluk oranı ile en başarılı model olurken, onu Logistic Regression (%95.88) ve Random Forest (%95.68) takip etmiştir.
+    Veri Ön İşleme (Preprocessing): Görüntüler 100x100 boyutuna getirilip grayscale formatına çevrilmiş ve reshape yöntemiyle 10.000 özellikli vektörlere dönüştürülmüştür.
+    SMOTE (Sentetik Veri Çoğaltma): Veri setindeki sınıfsal dengesizlik SMOTE ile giderilerek, modelin zatürre vakalarını yakalama kabiliyeti (Recall) maksimize edilmiştir.
+
+ÖNEMLİ SONUÇLAR:
+
+    Genel Başarı (Accuracy): %96.26 (Model, 100 vakadan 96'sında tam isabet sağlamaktadır).Normal vakalarda %97, zatürre vakalarında ise %93 duyarlılık elde edilmiştir. Confusion Matrix analizleri, tıbbi açıdan en riskli durum olan "hastayı sağlıklı sanma" (False Negative) oranının minimize edildiğini kanıtlamaktadır.
+
+DAĞITIM VE KULLANICI ARAYÜZÜ (DEPLOYMENT):
+
+    Model Kaydı: En başarılı model ve ölçekleyici (scaler) verileri joblib kütüphanesi ile .pkl formatında paketlenmiştir.Model, Streamlit kütüphanesi kullanılarak kullanıcı dostu bir web arayüzüne dönüştürülmüştür. Kullanıcılar bir röntgen görüntüsü yüklediklerinde, sistem saniyeler içinde "Normal" veya "Zatürre" sonucunu görsel bir analizle sunmaktadır.
+
+    Hugging Face Spaces: Hazırlanan uygulama, Hugging Face Spaces platformu üzerinde "Pneumonia-Predictor" adıyla canlıya alınarak global erişime açılmıştır.
+
+Hazırlayan: Zeynep Tekin
+
+Tarih: 25.03.2026
